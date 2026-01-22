@@ -1,6 +1,8 @@
 "use client"
 
 import { motion } from "framer-motion"
+
+
 import Image from "next/image"
 import { useState } from "react"
 import { X } from "lucide-react"

@@ -8,6 +8,7 @@ import AutoScrollingServices from "@/components/AutoScrollingServices"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 
+
 export default function AboutPage() {
   const fadeIn = {
     hidden: { opacity: 0, y: 20 },

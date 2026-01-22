@@ -97,13 +97,39 @@ export default function AppointmentPage() {
       return
     }
 
-    setIsSubmitted(true)
-    setErrors({})
-    toast({
-      title: "Appointment Requested",
-      description: "Your appointment request has been submitted (demo only, not actually sent).",
-    })
-    setIsSubmitting(false)
+    try {
+      const formData = new FormData();
+      formData.append('name', formState.name);
+      formData.append('email', formState.email);
+      formData.append('phone', formState.phone);
+      formData.append('service', formState.service);
+      formData.append('date', date ? format(date, "PPP") : "");
+      formData.append('time', formState.time);
+      formData.append('reason', formState.reason);
+
+      const response = await fetch('/appointment.php', {
+        method: 'POST',
+        body: formData,
+      })
+
+      const result = await response.json()
+
+      if (result.success) {
+        setIsSubmitted(true)
+        setErrors({})
+        toast({
+          title: "Appointment Requested",
+          description: "Your appointment request has been submitted successfully.",
+        })
+      } else {
+        throw new Error(result.message || "Failed to send appointment request")
+      }
+    } catch (error) {
+      console.error("Error submitting appointment:", error)
+      setSubmissionError("Failed to submit appointment. Please try again later.")
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const timeSlots = [
@@ -247,9 +273,19 @@ export default function AppointmentPage() {
                           <SelectItem value="asthma">Asthma Treatment</SelectItem>
                           <SelectItem value="copd">COPD Management</SelectItem>
                           <SelectItem value="tuberculosis">Tuberculosis Treatment</SelectItem>
-                          <SelectItem value="lung-disease">Interstitial Lung Disease</SelectItem>
-                          <SelectItem value="sleep-apnea">Sleep Apnea Treatment</SelectItem>
-                          <SelectItem value="pulmonary">Pulmonary Function Test</SelectItem>
+                          <SelectItem value="interstitial-lung-disease">Interstitial Lung Disease</SelectItem>
+                          <SelectItem value="obstructive-sleep-apnea">Obstructive Sleep Apnea in Adult</SelectItem>
+                          <SelectItem value="pleural-effusion">Pleural Effusion</SelectItem>
+                          <SelectItem value="pulmonary-function-test">Pulmonary Function Test</SelectItem>
+                          <SelectItem value="chest-x-ray">Chest X-Ray</SelectItem>
+                          <SelectItem value="bipap-cpap-oxygen-therapy">BIPAP/CPAP/Oxygen Therapy</SelectItem>
+                          <SelectItem value="polysomnography">Polysomnography</SelectItem>
+                          <SelectItem value="pulse-oximeter">Pulse Oximeter</SelectItem>
+                          <SelectItem value="peakflow-metry">Peakflow Metry</SelectItem>
+                          <SelectItem value="sputum-test">Sputum Test</SelectItem>
+                          <SelectItem value="swine-flu">Swine Flu Treatment</SelectItem>
+                          <SelectItem value="vaccination">Vaccination</SelectItem>
+                          <SelectItem value="6mwt">6 Minute Walk Test</SelectItem>
                           <SelectItem value="general">General Consultation</SelectItem>
                         </SelectContent>
                       </Select>

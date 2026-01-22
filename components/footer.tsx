@@ -1,3 +1,5 @@
+"use client"
+
 import Link from "next/link"
 import Image from "next/image"
 import { TreesIcon as Lungs, Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin, MessageCircle } from "lucide-react"
@@ -5,8 +7,26 @@ import AutoScrollingServices from "./AutoScrollingServices"
 
 export default function Footer() {
   return (
-    
     <footer className="bg-gradient-to-r from-cyan-900 via-cyan-800 to-cyan-900 text-white">
+      <style jsx global>{`
+        .custom-scrollbar::-webkit-scrollbar {
+          width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+          background: rgba(255, 255, 255, 0.1);
+          border-radius: 3px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+          background: rgba(255, 255, 255, 0.3);
+          border-radius: 3px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+          background: rgba(255, 255, 255, 0.4);
+        }
+      `}</style>
       <AutoScrollingServices />
       <div className="container mx-auto px-4 md:px-8 lg:px-16 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -80,58 +100,90 @@ export default function Footer() {
           {/* Services */}
           <div>
             <h3 className="text-yellow-500 font-semibold text-lg mb-4">Our Services</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/services/asthma" className="text-white hover:text-yellow-500 transition-colors">
-                <span className="text-red-500">*</span> Asthma
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/copd" className="text-white hover:text-yellow-500 transition-colors">
-                <span className="text-red-500">*</span> COPD
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/tuberculosis" className="text-white hover:text-yellow-500 transition-colors">
-                <span className="text-red-500">*</span> Tuberculosis TB
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/interstitial-lung-disease" className="text-white hover:text-yellow-500 transition-colors">
-                <span className="text-red-500">*</span> Interstitial Lung Disease
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/pleural-effusion" className="text-white hover:text-yellow-500 transition-colors">
-                 <span className="text-red-500">*</span> Pleural Effusion
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/obstructive-sleep-apnea-in-adult" className="text-white hover:text-yellow-500 transition-colors">
-                <span className="text-red-500">*</span> Obstructive Sleep Apnea In Adult
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/swine-flue" className="text-white hover:text-yellow-500 transition-colors">
-                <span className="text-red-500">*</span> Swine Flue
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/pulmonary-function-test" className="text-white hover:text-yellow-500 transition-colors">
-                <span className="text-red-500">*</span> Pulmonary Function Test
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/pulse-oximeter" className="text-white hover:text-yellow-500 transition-colors">
-                <span className="text-red-500">*</span> Pulse Oximeter
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/bipap-cpap-oxygen-therapy" className="text-white hover:text-yellow-500 transition-colors">
-                <span className="text-red-500">*</span> Bipap | CPAP | Oxygen Therapy
-                </Link>
-              </li> 
-            </ul>
+            <div className="max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
+              <ul className="space-y-2">
+                <li>
+                  <Link href="/services/asthma-treatment-in-kharghar-navi-mumbai" className="text-white hover:text-yellow-500 transition-colors">
+                  <span className="text-red-500">*</span> Asthma
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/copd-treatment-in-kharghar-navi-mumbai" className="text-white hover:text-yellow-500 transition-colors">
+                  <span className="text-red-500">*</span> COPD
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/tuberculosis-treatment-in-kharghar-navi-mumbai" className="text-white hover:text-yellow-500 transition-colors">
+                  <span className="text-red-500">*</span> Tuberculosis TB
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/interstitial-lung-disease-treatment-in-kharghar-in-navi-mumbai" className="text-white hover:text-yellow-500 transition-colors">
+                  <span className="text-red-500">*</span> Interstitial Lung Disease
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/pleural-effusion-treatment-in-kharghar-in-navi-mumbai" className="text-white hover:text-yellow-500 transition-colors">
+                   <span className="text-red-500">*</span> Pleural Effusion
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/obstructive-sleep-apnea-in-adult-treatment-in-kharghar-in-navi-mumbai" className="text-white hover:text-yellow-500 transition-colors">
+                  <span className="text-red-500">*</span> Obstructive Sleep Apnea In Adult
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/swine-flue-test-in-kharghar-in-navi-mumbai" className="text-white hover:text-yellow-500 transition-colors">
+                    <span className="text-red-500">*</span> Swine Flu
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/pulmonary-function-test-treatment-in-kharghar-in-navi-mumbai" className="text-white hover:text-yellow-500 transition-colors">
+                  <span className="text-red-500">*</span> Pulmonary Function Test
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/pulse-oximeter-treatment-in-kharghar-navi-mumbai" className="text-white hover:text-yellow-500 transition-colors">
+                  <span className="text-red-500">*</span> Pulse Oximeter
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/bipap-cpap-oxygen-therapy-in-kharghar-navi-mumbai" className="text-white hover:text-yellow-500 transition-colors">
+                  <span className="text-red-500">*</span> Bipap | CPAP | Oxygen Therapy
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/polysomnography-treatment-in-kharghar-in-navi-mumbai" className="text-white hover:text-yellow-500 transition-colors">
+                  <span className="text-red-500">*</span> Polysomnography
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/6mwt-treatment-in-kharghar-in-navi-mumbai" className="text-white hover:text-yellow-500 transition-colors">
+                  <span className="text-red-500">*</span> 6MWT
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/sputum-test-in-kharghar-in-navi-mumbai" className="text-white hover:text-yellow-500 transition-colors">
+                  <span className="text-red-500">*</span> Sputum Test
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/chest-x-ray-in-kharghar-in-navi-mumbai" className="text-white hover:text-yellow-500 transition-colors">
+                  <span className="text-red-500">*</span> Chest X Ray
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/vaccination-in-kharghar-in-navi-mumbai" className="text-white hover:text-yellow-500 transition-colors">
+                  <span className="text-red-500">*</span> Vaccination
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/peakflow-metry-in-kharghar-in-navi-mumbai" className="text-white hover:text-yellow-500 transition-colors">
+                  <span className="text-red-500">*</span> Peakflow Metry
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
 
           {/* Contact */}
@@ -169,7 +221,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-gray-800 mt-12 pt-8 text-center text-white text-sm">
-          <p>&copy; {new Date().getFullYear()} Dr. Arjun Ramaswamy. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Dr. Arjun Ramaswamy. All rights reserved. Designed by <a href="https://endurancetech.in" className="text-yellow-500 hover:text-yellow-400 transition-colors">Endurance Tech</a></p>
         </div>
       </div>
     </footer>
